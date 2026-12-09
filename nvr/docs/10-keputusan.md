@@ -169,3 +169,12 @@ dibatalkan tidak dihapus, cukup ditandai **Diganti oleh Dn**.
 - **Konsekuensi:** pengenalan nama baru layak dengan kamera setinggi mata di jalur masuk;
   saat itu cukup nyalakan `face_notify`. Event dikirim ke webhook yang sama (Discord, atau
   JSON generik untuk asisten).
+
+## D17. nvr-vision dipindah ke Mac mini
+- **Konteks (2026-12-09):** permintaan pengguna. Pi dipakai banyak layanan; Mac mini M2 Pro
+  menyala terus dan menganggur.
+- **Keputusan:** nvr-vision berjalan langsung (Python venv + launchd) di Mac mini, bukan
+  Docker (daemon Docker tidak berjalan di Mac). Semua alamat lewat ZeroTier. Container di Pi
+  dihapus, image dan `.env`-nya disimpan sebagai cadangan.
+- **Konsekuensi:** fitur wajah, sapaan Echa dan peringatan mondar-mandir bergantung pada Mac
+  menyala; rekaman tidak. Izin "Local Network" macOS wajib untuk Python.
