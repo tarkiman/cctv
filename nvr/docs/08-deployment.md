@@ -209,6 +209,29 @@ Cek: `curl -H "Authorization: Bearer $VISION_TOKEN" http://192.168.1.13:8093/hea
 (sesi aktif, waktu inferensi, jumlah laporan). Beban terukur di Pi: ±0,4–0,5 core dan
 ±130–290 MB selama ada aktivitas; diam di luar itu.
 
+### nvr-vision di Mac mini (sejak 2026-12-09)
+
+Dipindah dari Pi ke Mac mini (M2 Pro, 16 GB) tanpa Docker: Python venv + launchd.
+Deteksi orang ±50 ms/frame (Pi ±85 ms), ±0,5 core saat aktif, ±470 MB RAM.
+
+1. `~/nvr-vision/`: `server.py` (dari `nvr/vision/`), `models/` (tiga model yang sama
+   dengan Dockerfile, cek sha256), `venv` (`pip install onnxruntime numpy
+   opencv-python-headless`), `.env` (0600: `VISION_TOKEN`, `VISION_RTSP`,
+   `VISION_CALLBACK`, `VISION_LISTEN=0.0.0.0:8093`, `VISION_MODELS`, `VISION_THREADS=4`),
+   `start.sh` dari `nvr/vision/macos/`.
+2. Alamat lewat **ZeroTier** (IP LAN Mac dan umma bisa berubah): `VISION_RTSP=rtsp://vision:<pw>@172.22.244.135:8556`,
+   `VISION_CALLBACK=http://172.22.244.135:8091/api/v1/vision/report`; di `umma`
+   `NVR_VISION_URL=http://172.22.195.2:8093`.
+3. `nvr/vision/macos/com.tarkiman.nvr-vision.plist` ke `~/Library/LaunchAgents/`, lalu
+   `launchctl bootstrap gui/$(id -u) …`. Update: salin `server.py`, lalu
+   `launchctl kickstart -k gui/$(id -u)/com.tarkiman.nvr-vision`. Log: `~/nvr-vision/vision.log`.
+4. **macOS "Local Network" privacy:** Python baru diblokir ke alamat lokal/privat
+   ("No route to host") sampai diizinkan di System Settings → Privacy & Security →
+   Local Network (harus dari layar Mac, tidak bisa lewat SSH).
+5. Mac harus menyala terus: sleep 0, dan sebaiknya "Start up automatically after a power
+   failure". Container Pi (`nvr/vision/docker-compose.yml`) tetap bisa dipakai lagi
+   sebagai cadangan: `docker compose up -d` lalu kembalikan `NVR_VISION_URL`.
+
 ### Asisten rumah (Echa)
 
 `NVR_ASSISTANT_URL` di `.env` `umma` = endpoint `/cctv` kawan-bridge (repo

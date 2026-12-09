@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- ~/Library/LaunchAgents/com.tarkiman.nvr-vision.plist: keeps nvr-vision running for the logged-in user.
+     Load: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.tarkiman.nvr-vision.plist
+     Restart after an update: launchctl kickstart -k gui/$(id -u)/com.tarkiman.nvr-vision -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.tarkiman.nvr-vision</string>
+  <key>ProgramArguments</key><array><string>/Users/tarkiman/nvr-vision/start.sh</string></array>
+  <key>WorkingDirectory</key><string>/Users/tarkiman/nvr-vision</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>ProcessType</key><string>Background</string>
+  <key>StandardOutPath</key><string>/Users/tarkiman/nvr-vision/vision.log</string>
+  <key>StandardErrorPath</key><string>/Users/tarkiman/nvr-vision/vision.log</string>
+</dict>
+</plist>
